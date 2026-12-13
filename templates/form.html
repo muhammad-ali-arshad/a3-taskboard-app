@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}TaskBoard - {{ mode }} Task{% endblock %}
+{% block content %}
+  <h1 id="page-heading">{{ mode }} Task</h1>
+
+  {% if errors %}
+    <ul id="errors" class="errors">
+      {% for error in errors %}<li class="error">{{ error }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {# novalidate: the server checks the form, so its error messages are what the user sees #}
+  <form id="task-form" method="post" novalidate>
+    <label for="title">Title</label>
+    <input id="title" type="text" name="title" value="{{ task.title or '' }}" maxlength="200">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="3">{{ task.description or '' }}</textarea>
+
+    <label for="priority">Priority</label>
+    <select id="priority" name="priority">
+      {% for p in priorities %}
+        <option value="{{ p }}" {% if p == task.priority %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+
+    <button id="submit-button" type="submit">{{ 'Save changes' if mode == 'Edit' else 'Add task' }}</button>
+    <a id="cancel-link" href="{{ url_for('index') }}">Cancel</a>
+  </form>
+{% endblock %}

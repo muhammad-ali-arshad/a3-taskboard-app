@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}TaskBoard - Page not found{% endblock %}
+{% block content %}
+  <h1 id="page-heading">Page not found</h1>
+  <p id="not-found-text" class="muted">The page you asked for does not exist.</p>
+  <a id="back-home" href="{{ url_for('index') }}">Back to TaskBoard</a>
+{% endblock %}

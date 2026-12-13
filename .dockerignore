@@ -1,0 +1,10 @@
+.git
+.gitignore
+Jenkinsfile
+README.md
+__pycache__
+*.pyc
+*.db
+.venv
+test-results
+selenium-tests

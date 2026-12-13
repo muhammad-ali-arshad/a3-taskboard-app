@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}TaskBoard - About{% endblock %}
+{% block content %}
+  <h1 id="page-heading">About TaskBoard</h1>
+  <p id="about-text">
+    TaskBoard is a small to-do list web application built for DevOps Assignment 3.
+    It is written in Python with Flask and stores every task in a MariaDB database.
+    The application and its database run as Docker containers, deployed by a Jenkins pipeline
+    on AWS EC2, and tested automatically with Selenium in headless Chrome.
+  </p>
+  <ul id="tech-list">
+    <li>Python Flask web application</li>
+    <li>MariaDB database server</li>
+    <li>Docker and Docker Compose</li>
+    <li>Jenkins pipeline triggered by a GitHub webhook</li>
+    <li>Selenium tests in headless Chrome</li>
+  </ul>
+{% endblock %}

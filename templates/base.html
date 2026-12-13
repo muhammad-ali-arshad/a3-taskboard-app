@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TaskBoard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand">TaskBoard</span>
+    <a id="nav-home" href="{{ url_for('index') }}">Home</a>
+    <a id="nav-add" href="{{ url_for('add_task') }}">Add Task</a>
+    <a id="nav-about" href="{{ url_for('about') }}">About</a>
+  </nav>
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div id="flash" class="flash">
+          {% for message in messages %}<p class="flash-message">{{ message }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">DevOps Assignment 3 · Flask + MariaDB · Docker · Jenkins</footer>
+</body>
+</html>

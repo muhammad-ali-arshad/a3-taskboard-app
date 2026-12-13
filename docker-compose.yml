@@ -1,0 +1,41 @@
+# TaskBoard: the web app and its database, deployed by the Jenkins pipeline.
+#   docker compose up -d --build     bring the deployment up
+#   docker compose -p a3 down        take it down (the data volume is kept)
+name: a3
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: a3_db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: taskboard
+      MARIADB_USER: taskboard
+      MARIADB_PASSWORD: taskboard_pass
+      MARIADB_ROOT_PASSWORD: root_pass
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: .
+    image: a3-taskboard-web
+    container_name: a3_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: taskboard
+      DB_PASSWORD: taskboard_pass
+      DB_NAME: taskboard
+    ports:
+      - "${APP_PORT:-8090}:5000"
+
+volumes:
+  db_data:

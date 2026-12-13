@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}TaskBoard - Home{% endblock %}
+{% block content %}
+  <h1 id="page-heading">TaskBoard</h1>
+  <p id="task-count" class="muted">Total tasks: {{ total }}</p>
+
+  <form id="search-form" class="search" method="get" action="{{ url_for('index') }}">
+    <input id="search-input" type="text" name="q" value="{{ q }}" placeholder="Search by title">
+    <select id="priority-filter" name="priority">
+      <option value="">All priorities</option>
+      {% for p in priorities %}
+        <option value="{{ p }}" {% if p == priority %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+    <button id="search-button" type="submit">Search</button>
+    {% if q or priority %}<a id="clear-search" href="{{ url_for('index') }}">Clear</a>{% endif %}
+  </form>
+
+  {% if tasks %}
+    <table id="task-table">
+      <thead>
+        <tr><th>Title</th><th>Description</th><th>Priority</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+          <tr class="task-row" data-id="{{ task.id }}">
+            <td class="task-title">{{ task.title }}</td>
+            <td class="task-description">{{ task.description or '' }}</td>
+            <td class="task-priority priority-{{ task.priority|lower }}">{{ task.priority }}</td>
+            <td class="task-status">{{ 'Done' if task.done else 'Pending' }}</td>
+            <td class="actions">
+              <a class="edit-link" href="{{ url_for('edit_task', task_id=task.id) }}">Edit</a>
+              <form class="toggle-form" method="post" action="{{ url_for('toggle_task', task_id=task.id) }}">
+                <button class="toggle-button" type="submit">{{ 'Undo' if task.done else 'Mark done' }}</button>
+              </form>
+              <form class="delete-form" method="post" action="{{ url_for('delete_task', task_id=task.id) }}">
+                <button class="delete-button" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p id="empty-message" class="muted">No tasks found.</p>
+  {% endif %}
+{% endblock %}
