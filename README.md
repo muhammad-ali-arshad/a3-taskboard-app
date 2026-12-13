@@ -35,3 +35,5 @@ Every task is stored in the MariaDB database (`tasks` table), so it survives rel
 docker compose up -d --build        # http://<EC2-IP>:8090
 docker compose -p a3 down           # take it down (data volume kept)
 ```
+
+Pipeline test push
